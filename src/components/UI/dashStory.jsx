@@ -7,9 +7,9 @@ function DashStory({data}) {
     const [showModal, setShowModal] = useState(false);
     if(showModal) console.log("show");
     return (
-        <div>
-            <div>
-                <section>Transactions</section>
+        <div className="rounded-xl border border-amber-900 bg-white">
+            <div className="flex items-center justify-between border-b border-amber-900 px-4 py-3">
+                <section className="text-lg font-bold text-amber-900">Transactions</section>
                 <section>
                     <AddBtn setShowModal={setShowModal} />
                 </section>

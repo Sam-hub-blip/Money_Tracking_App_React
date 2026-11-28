@@ -18,9 +18,16 @@ import infoIconRed from "../../assets/images/icon-info.svg"
         }
     };
   return (
-    <div>
-        <label htmlFor="email">Email address: </label>
-        <input type="text" name="email" id="email" onChange={handleEmailChange}/>
+    <div className="flex flex-col gap-1">
+        <label htmlFor="email" className="text-sm">Email address: </label>
+        <div
+        className={`flex h-11 overflow-hidden rounded-md border-2 focus-within:ring-2 focus-within:ring-emerald-900/30 ${
+          error ? "border-red-600" : "border-emerald-900"
+        }`}
+      >
+        <span className="flex items-center pl-3">✉</span>
+        <input className="flex-1 bg-transparent px-2 placeholder:text-emerald-900/50 focus:outline-none" type="text" name="email" id="email" onChange={handleEmailChange}/>
+        </div>
         {
             error && (
             <div className="flex gap-0.5 items-center"  >
@@ -36,11 +43,12 @@ import infoIconRed from "../../assets/images/icon-info.svg"
 export function InputPassword({name, setPassword}) {
     const [toggle,setToggle] = useState(false);
   return (
-    <div>
-        <label htmlFor={name} > {name} </label>
-        <div>
-            <input type={toggle? "text": "password"} name={name} id={name} onChange={(e)=> setPassword(e.target.value) } />
-            <button onClick={() => setToggle(!toggle)}>
+    <div className="flex flex-col gap-1">
+        <label className="text-sm" htmlFor={name} > {name} </label>
+        <div className="flex h-11 overflow-hidden rounded-md border-2 border-emerald-900 focus-within:ring-2 focus-within:ring-emerald-900/30">
+            <span className="flex items-center pl-3">🔒</span>
+            <input className="flex-1 bg-transparent px-2 placeholder:text-emerald-900/50 focus:outline-none" type={toggle? "text": "password"} name={name} id={name} onChange={(e)=> setPassword(e.target.value) } />
+            <button className="border-l-2 border-emerald-900 bg-emerald-200 px-3 capitalize transition hover:bg-emerald-300" onClick={() => setToggle(!toggle)}>
                 {toggle? "hide" : "show"}
             </button>
         </div>

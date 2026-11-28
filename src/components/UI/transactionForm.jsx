@@ -39,37 +39,37 @@ function TransactionForm({ setShowModal}) {
     }
 
     return (
-        <form action="#" onSubmit={handleSubmit}>
-            <div>
+        <form action="#" onSubmit={handleSubmit} className="flex flex-col gap-4">
+            <div className="flex flex-col gap-1">
                 <label htmlFor="name">Name</label>
                 <input type="text" value={name} id="name" onChange={(e)=> setName(e.target.value)} />
             </div>
-            <div>
+            <div className="flex flex-col gap-1">
                 <label htmlFor="amount">Amount</label>
                 <input type="text" value={amount} id="amount" onChange={(e)=> setAmount(e.target.value)} />
             </div>
-            <div>
+            <div className="flex flex-col gap-1">
                 <label htmlFor="date">Date</label>
                 <input type="date" value={date} id="date"  onChange={(e)=> setDate(e.target.value)}/>
             </div>
-            <div>
+            <div className="flex flex-col gap-1">
                 <select name="type" id="type" onChange={(e)=> setType(e.target.value)}>
                     <option value="">Select a type</option>
                     <option value="expense">Expense</option>
                     <option value="income">Income</option>
                 </select>
             </div>
-            <div>
+            <div className="flex flex-col gap-1">
                 <textarea placeholder="Description " type="text" id="description" value={description} onChange={(e)=> setDescription(e.target.value)}  />
             </div>
             { error && (
-                <p> {error} </p>
+                <p className="text-sm font-medium text-red-700"> {error} </p>
             )}
-            <div>
-                <button type="submit" disabled={(name.trim()=="" || Number(amount)<=0 || type.trim()=="" )} >Save</button>
+            <div className="flex justify-end gap-3">
+                <button type="submit" disabled={(name.trim()=="" || Number(amount)<=0 || type.trim()=="" )} className="rounded-lg border border-amber-900 px-4 py-2 text-sm font-medium text-amber-900 hover:bg-amber-100">Save</button>
             </div>
             <div >
-                <button type="button" onClick={cancel}>Cancel</button>
+                <button type="button" onClick={cancel} className="rounded-lg bg-amber-900 px-4 py-2 text-sm font-medium text-white hover:bg-amber-800 disabled:cursor-not-allowed disabled:opacity-50">Cancel</button>
             </div>
         </form>
     );
