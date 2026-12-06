@@ -42,7 +42,7 @@ function TransactionForm({ setShowModal}) {
         <form action="#" onSubmit={handleSubmit} className="flex flex-col gap-4">
             <div className="flex flex-col gap-1">
                 <label htmlFor="name">Name</label>
-                <input type="text" value={name} id="name" onChange={(e)=> setName(e.target.value)} />
+                <input className="w-full rounded-lg border border-blue-200 bg-blue-50/50 px-3 py-2 outline-none focus:ring-2 focus:ring-blue-500 dark:border-slate-600 dark:bg-slate-800" type="text" value={name} id="name" onChange={(e)=> setName(e.target.value)} />
             </div>
             <div className="flex flex-col gap-1">
                 <label htmlFor="amount">Amount</label>

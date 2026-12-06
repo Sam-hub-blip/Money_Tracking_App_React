@@ -19,12 +19,14 @@ function Dashboard() {
         inverted : false
     })
     return (
-        <div>
+        <div className="min-h-screen bg-stone-50 px-4 py-6 text-slate-950 md:px-20">
+            <div className="mx-auto flex w-full max-w-4xl flex-col gap-4">
+
             <section>
                 
                 <BigCard data={bigData} />
             </section>
-            <section>
+            <section className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 {data.map((item)=>(
                     <Card key={item.id} data={item}/>
                 ))}
@@ -33,6 +35,7 @@ function Dashboard() {
                 <DashStory data={transactions}/>
             </section>
         </div> 
+        </div>
     );
 }
 export default Dashboard;
