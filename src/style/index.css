@@ -1,6 +1,6 @@
 @import "tailwindcss"; 
 
-:root { --fond: #f9fafb; --surface: #fff; --texte: #111827; --texte-2: #6b7280; --primaire: #2563eb; }
+:root { --fond: #f9fafb; --surface: #fff; --texte: #111827; --texte-2: #6b7280; --primaire: #eb25cd; }
 .dark  { --fond: #111827; --surface: #1f2937; --texte: #f9fafb; --texte-2: #9ca3af; --primaire: #3b82f6; }
 
 @theme inline {

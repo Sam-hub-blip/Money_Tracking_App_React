@@ -7,7 +7,7 @@ function SortBy({ setSortBy}) {
     }
    
   return (
-    <div>
+    <div >
         <select name="sort" id="sort" onChange={handleSelection}>
           <option value="">Sort by </option>
           {categoryList.map((item)=>( 

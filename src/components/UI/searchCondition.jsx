@@ -30,18 +30,39 @@ const SearchCondition = ({ handleChange }) => {
         handleChange(filtered);
     },[filtered,handleChange])
 
+    const [active, setActive] = useState("all");
+
   return (
-    <div className='flex '>
-        <section>
+    <div  className="flex flex-wrap items-center gap-3 rounded-xl border border-blue-100 bg-white p-3">
+        <section  className="min-w-56 flex-1">
             <SearchBar setSearch={setSearch}/>
+
         </section>
-        <section>
+        <section className="flex gap-2">
             {/* ALL Expense Income */}
-            <button type="button" onClick={()=> setTypeFilter("all")}>All</button>
-            <button type="button" onClick={()=> setTypeFilter("expense")}>Expense</button>
-            <button type="button" onClick={()=> setTypeFilter("income")}>Income</button>
+            {[
+        ["all", "All"],
+        ["expense", "Expense"],
+        ["income", "Income"],
+      ].map(([value, label]) => (
+        <button
+          key={value}
+          type="button"
+          onClick={() => {
+            setActive(value);
+            setTypeFilter(value);
+          }}
+          className={`rounded-lg border px-4 py-2 text-sm font-medium transition ${
+            active === value
+              ? "border-blue-600 bg-blue-600 text-white shadow"
+              : "border-blue-200 bg-white text-blue-700 hover:bg-blue-100"
+          }`}
+        >
+          {label}
+        </button>
+      ))}
         </section>
-        <section>
+        <section className="flex items-center gap-2 [&_select]:rounded-lg [&_select]:border [&_select]:border-blue-200 [&_select]:bg-white [&_select]:px-3 [&_select]:py-2 [&_select]:text-sm [&_select]:text-blue-700 [&_button]:rounded-lg [&_button]:border [&_button]:border-amber-300 [&_button]:bg-amber-100 [&_button]:px-3 [&_button]:py-2 [&_button]:text-sm [&_button]:text-amber-900 [&_button:hover]:bg-amber-200">
             <SortBy setSortBy={setSortBy}/>
             <Button setInvert={setInverted} invert={inverted}/>
         </section>
